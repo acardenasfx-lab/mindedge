@@ -1,0 +1,306 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #0b0c0e;
+  --color-surface: #121418;
+  --color-surface-2: #191c22;
+  --color-border: #252932;
+  --color-border-strong: #353b48;
+  --color-ink: #e8eaed;
+  --color-muted: #8b92a5;
+  --color-green: #34d399;
+  --color-amber: #fbbf24;
+  --color-red: #f87171;
+  --color-blue: #60a5fa;
+  --font-serif: Georgia, "Times New Roman", serif;
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+:root {
+  --bg: #0b0c0e;
+  --surface: #121418;
+  --surface-2: #191c22;
+  --border: #252932;
+  --border-strong: #353b48;
+  --text: #e8eaed;
+  --muted: #8b92a5;
+  --green: #34d399;
+  --green-bg: rgba(52, 211, 153, 0.1);
+  --amber: #fbbf24;
+  --amber-bg: rgba(251, 191, 36, 0.1);
+  --red: #f87171;
+  --red-bg: rgba(248, 113, 113, 0.12);
+  --blue: #60a5fa;
+  --blue-bg: rgba(96, 165, 250, 0.1);
+  --serif: Georgia, "Times New Roman", serif;
+  --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg);
+    color: var(--text);
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 14px;
+    line-height: 1.5;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--serif);
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+
+  input[type="text"],
+  input[type="password"],
+  input[type="number"],
+  textarea,
+  select {
+    width: 100%;
+    background-color: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 9px 12px;
+    border-radius: 6px;
+    font-family: var(--sans);
+    font-size: 13px;
+    outline: none;
+    transition: border-color 0.15s ease;
+  }
+
+  input:focus,
+  textarea:focus,
+  select:focus {
+    border-color: var(--border-strong);
+  }
+
+  textarea {
+    resize: vertical;
+    min-height: 70px;
+  }
+
+  input[type="range"] {
+    width: 100%;
+    accent-color: var(--text);
+    cursor: pointer;
+    height: 6px;
+    background: var(--surface-2);
+    border-radius: 4px;
+  }
+}
+
+/* Editorial Primitives */
+.me-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 20px;
+}
+
+.me-btn {
+  font-family: var(--sans);
+  font-size: 13px;
+  border-radius: 6px;
+  padding: 8px 14px;
+  cursor: pointer;
+  border: 1px solid var(--border);
+  background-color: var(--surface-2);
+  color: var(--text);
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, opacity 0.15s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.me-btn:hover:not(:disabled) {
+  border-color: var(--border-strong);
+  background-color: #22262e;
+}
+
+.me-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.me-btn-primary {
+  background-color: var(--text);
+  color: var(--bg);
+  border-color: var(--text);
+  font-weight: 600;
+}
+
+.me-btn-primary:hover:not(:disabled) {
+  background-color: #ffffff;
+  border-color: #ffffff;
+}
+
+.me-btn-danger {
+  background-color: var(--red-bg);
+  color: var(--red);
+  border-color: rgba(248, 113, 113, 0.35);
+  font-weight: 600;
+}
+
+.me-btn-danger:hover:not(:disabled) {
+  background-color: rgba(248, 113, 113, 0.22);
+  border-color: rgba(248, 113, 113, 0.5);
+}
+
+.me-btn-ghost {
+  background-color: transparent;
+  border-color: transparent;
+  color: var(--muted);
+  padding: 6px 10px;
+}
+
+.me-btn-ghost:hover:not(:disabled) {
+  color: var(--text);
+  background-color: var(--surface);
+  border-color: transparent;
+}
+
+.me-btn-sm {
+  padding: 5px 10px;
+  font-size: 12px;
+}
+
+.me-label {
+  display: block;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.me-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+
+.me-badge-green {
+  background-color: var(--green-bg);
+  color: var(--green);
+  border: 1px solid rgba(52, 211, 153, 0.3);
+}
+
+.me-badge-amber {
+  background-color: var(--amber-bg);
+  color: var(--amber);
+  border: 1px solid rgba(251, 191, 36, 0.3);
+}
+
+.me-badge-red {
+  background-color: var(--red-bg);
+  color: var(--red);
+  border: 1px solid rgba(248, 113, 113, 0.3);
+}
+
+.me-badge-blue {
+  background-color: var(--blue-bg);
+  color: var(--blue);
+  border: 1px solid rgba(96, 165, 250, 0.3);
+}
+
+.me-badge-muted {
+  background-color: var(--surface-2);
+  color: var(--muted);
+  border: 1px solid var(--border);
+}
+
+.me-pill {
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  background-color: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.me-pill:hover:not(:disabled) {
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+
+.me-pill:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.me-pill-active {
+  background-color: var(--text);
+  color: var(--bg);
+  border-color: var(--text);
+  font-weight: 600;
+}
+
+.me-pill-active:hover:not(:disabled) {
+  background-color: #ffffff;
+  color: var(--bg);
+}
+
+.me-pill-neg {
+  background-color: var(--red-bg);
+  color: var(--red);
+  border-color: rgba(248, 113, 113, 0.4);
+}
+
+.me-pill-pos {
+  background-color: var(--green-bg);
+  color: var(--green);
+  border-color: rgba(52, 211, 153, 0.4);
+}
+
+.me-recording {
+  background-color: var(--red-bg);
+  border-color: var(--red);
+  color: var(--red);
+  animation: pulse-red 1.4s infinite;
+}
+
+@keyframes pulse-red {
+  0% {
+    box-shadow: 0 0 0 0 rgba(248, 113, 113, 0.45);
+  }
+  70% {
+    box-shadow: 0 0 0 8px rgba(248, 113, 113, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(248, 113, 113, 0);
+  }
+}
+
+.me-blur {
+  filter: blur(5px);
+  user-select: none;
+  transition: filter 0.2s ease;
+}
+
+.me-blur-revealed {
+  filter: none;
+  user-select: auto;
+}
