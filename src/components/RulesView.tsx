@@ -176,8 +176,9 @@ export function RulesView({
               value={model}
               onChange={(e) => setModel(e.target.value as GeminiModelId)}
             >
-              <option value="gemini-2.5-flash">gemini-2.5-flash (Recomendado)</option>
-              <option value="gemini-2.0-flash">gemini-2.0-flash</option>
+              <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite (Recomendado)</option>
+              <option value="gemini-3.6-flash">gemini-3.6-flash</option>
+              <option value="gemini-3.8-flash">gemini-3.8-flash</option>
             </select>
           </div>
         </div>

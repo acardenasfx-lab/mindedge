@@ -63,27 +63,37 @@ Devuelve EXCLUSIVAMENTE un JSON válido:
 }`;
 
   const ai = new GoogleGenAI({ apiKey: key });
-  const response = await ai.models.generateContent({
-    model,
-    contents: [
-      {
-        role: "user",
-        parts: [
-          { text: prompt },
-          {
-            inlineData: {
-              mimeType,
-              data: base64Audio,
+  let response;
+  try {
+    response = await ai.models.generateContent({
+      model,
+      contents: [
+        {
+          role: "user",
+          parts: [
+            { text: prompt },
+            {
+              inlineData: {
+                mimeType,
+                data: base64Audio,
+              },
             },
-          },
-        ],
+          ],
+        },
+      ],
+      config: {
+        responseMimeType: "application/json",
+        temperature: 0.2,
       },
-    ],
-    config: {
-      responseMimeType: "application/json",
-      temperature: 0.2,
-    },
-  });
+    });
+  } catch (err) {
+    const rawMsg = err instanceof Error ? err.message : String(err);
+    const cleanMsg = parsedJsonMessage(rawMsg);
+    if (cleanMsg) {
+      throw new Error(cleanMsg);
+    }
+    throw err;
+  }
 
   const text = response.text;
   if (!text) {
@@ -93,4 +103,13 @@ Devuelve EXCLUSIVAMENTE un JSON válido:
   const cleaned = text.replace(/^```json\s*/i, "").replace(/```$/i, "").trim();
   const parsed = JSON.parse(cleaned) as GeminiVoiceAnalysis;
   return parsed;
+}
+
+function parsedJsonMessage(raw: string): string | null {
+  try {
+    const data = JSON.parse(raw) as { error?: { message?: string } };
+    return data.error?.message ?? null;
+  } catch {
+    return null;
+  }
 }

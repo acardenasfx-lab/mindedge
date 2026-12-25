@@ -9,7 +9,7 @@ export type GameLevel = "A" | "B" | "C";
 export type ReviewFrequency = "monthly" | "quarterly" | "semiannual" | "annual";
 export type ThesisStatus = "active" | "review" | "closed";
 export type TabId = "radar" | "audit" | "vault" | "mirror" | "rules";
-export type GeminiModelId = "gemini-2.5-flash" | "gemini-2.0-flash";
+export type GeminiModelId = "gemini-3.5-flash-lite" | "gemini-3.6-flash" | "gemini-3.8-flash";
 
 export interface RadarVariableConfig {
   id: string;

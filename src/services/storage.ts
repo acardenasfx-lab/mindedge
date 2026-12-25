@@ -162,13 +162,22 @@ export function clearApiKey(): void {
   localStorage.removeItem(API_KEY_STORAGE);
 }
 
+const VALID_MODELS: readonly GeminiModelId[] = [
+  "gemini-3.5-flash-lite",
+  "gemini-3.6-flash",
+  "gemini-3.8-flash",
+];
+
 export function getStoredModel(): GeminiModelId {
   try {
-    const val = localStorage.getItem(MODEL_STORAGE);
-    if (val === "gemini-2.0-flash" || val === "gemini-2.5-flash") return val;
-    return "gemini-2.5-flash";
+    const val = localStorage.getItem(MODEL_STORAGE) as GeminiModelId | null;
+    if (val && VALID_MODELS.includes(val)) return val;
+    if (val === ("gemini-2.5-flash" as string) || val === ("gemini-2.0-flash" as string)) {
+      localStorage.setItem(MODEL_STORAGE, "gemini-3.5-flash-lite");
+    }
+    return "gemini-3.5-flash-lite";
   } catch {
-    return "gemini-2.5-flash";
+    return "gemini-3.5-flash-lite";
   }
 }
 

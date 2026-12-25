@@ -21,15 +21,27 @@ export function Header({
   onInstallPwa,
 }: HeaderProps) {
   return (
-    <header className="sticky top-0 z-40 flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border)] bg-[#0b0c0eeb] px-5 py-3 backdrop-blur-md">
-      <div className="flex items-baseline gap-2.5">
-        <h1 className="font-serif text-[20px] leading-none text-[var(--text)]">MindEdge</h1>
-        <span className="text-[11px] uppercase tracking-[0.12em] text-[var(--muted)]">
-          Calibración Cognitiva
-        </span>
+    <header className="sticky top-0 z-40 flex flex-col gap-2.5 border-b border-[var(--border)] bg-[#0b0c0eeb] px-4 py-3 backdrop-blur-md sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:px-5">
+      <div className="flex items-center justify-between gap-2.5">
+        <div className="flex items-baseline gap-2.5">
+          <h1 className="font-serif text-[20px] leading-none text-[var(--text)]">MindEdge</h1>
+          <span className="text-[11px] uppercase tracking-[0.12em] text-[var(--muted)]">
+            Calibración Cognitiva
+          </span>
+        </div>
+
+        <button
+          type="button"
+          className="me-btn me-btn-ghost me-btn-sm sm:hidden"
+          onClick={onToggleAudio}
+          title={audioEnabled ? "Silenciar tonos de respiración" : "Activar tonos de respiración"}
+          aria-label={audioEnabled ? "Audio de respiración activado" : "Audio de respiración desactivado"}
+        >
+          {audioEnabled ? <Volume2 className="h-4 w-4 text-[var(--text)]" /> : <VolumeX className="h-4 w-4 text-[var(--muted)]" />}
+        </button>
       </div>
 
-      <div className="flex flex-wrap items-center gap-2.5">
+      <div className="flex flex-wrap items-center justify-between gap-2 sm:justify-end sm:gap-2.5">
         <div
           className="inline-flex rounded-[6px] border border-[var(--border)] bg-[var(--surface)] p-[2px]"
           role="group"
@@ -87,7 +99,7 @@ export function Header({
         <button
           id="btn-audio"
           type="button"
-          className="me-btn me-btn-ghost me-btn-sm"
+          className="me-btn me-btn-ghost me-btn-sm hidden sm:inline-flex"
           onClick={onToggleAudio}
           title={audioEnabled ? "Silenciar tonos de respiración" : "Activar tonos de respiración"}
           aria-label={audioEnabled ? "Audio de respiración activado" : "Audio de respiración desactivado"}
